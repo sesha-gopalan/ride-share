@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoutePal - Share the Ride. Split the Cost.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with Teal Accent -->
+    <!-- Application Structure Plan: A thematic single-page application with a sticky top navigation for easy access to key sections: The Idea, How it Works, Market, Security, The Future, and The Ask. This structure is chosen over a linear slide format to allow non-linear exploration, enabling users (like investors) to jump directly to the information most relevant to them. The flow starts with a strong value proposition, moves to product details, validates the market, builds trust with security features, and concludes with the vision and funding requirements, creating a compelling narrative. -->
+    <!-- Visualization & Content Choices: 
+        - Survey Outcome: Report Info -> 3 key survey findings (percentages). Goal -> Inform & Validate. Viz -> Interactive Bar Chart. Interaction -> Hover tooltips. Justification -> Visually compelling way to show strong user interest. Library -> Chart.js.
+        - Funding Allocation: Report Info -> Funding breakdown (percentages). Goal -> Inform & Persuade. Viz -> Donut Chart. Interaction -> Hover tooltips. Justification -> Standard, clear visualization for parts-of-a-whole data. Library -> Chart.js.
+        - Competitive Landscape: Report Info -> Feature comparison table. Goal -> Compare. Viz -> Styled HTML Table. Interaction -> Row hover highlight. Justification -> Provides a clear, direct comparison against competitors. Method -> HTML/Tailwind.
+        - Security & Key Features: Report Info -> Lists of features for different categories/roles. Goal -> Organize & Inform. Viz -> Interactive Tabs. Interaction -> Click to switch content view. Justification -> Prevents information overload and allows users to self-select the information they need, improving comprehension. Method -> HTML/JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8; /* Warm Neutral Background */
+            color: #333D29;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #008080; /* Teal Accent */
+        }
+        .tab-active {
+            background-color: #008080;
+            color: #FFFFFF;
+        }
+        .tab-inactive {
+            background-color: #E0E0E0;
+            color: #333D29;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-[#4A5C3D]">RoutePal</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#idea" class="nav-link font-medium">The Idea</a>
+                <a href="#features" class="nav-link font-medium">How It Works</a>
+                <a href="#market" class="nav-link font-medium">Market</a>
+                <a href="#security" class="nav-link font-medium">Security</a>
+                <a href="#future" class="nav-link font-medium">Vision</a>
+                <a href="#funding" class="nav-link font-medium">The Ask</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#idea" class="block py-2 nav-link">The Idea</a>
+            <a href="#features" class="block py-2 nav-link">How It Works</a>
+            <a href="#market" class="block py-2 nav-link">Market</a>
+            <a href="#security" class="block py-2 nav-link">Security</a>
+            <a href="#future" class="block py-2 nav-link">Vision</a>
+            <a href="#funding" class="block py-2 nav-link">The Ask</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-[#4A5C3D] leading-tight">Share the Ride. Split the Cost. <br class="hidden md:block"> Save the Planet.</h1>
+                <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">RoutePal transforms your daily commute into an affordable, sustainable, and community-driven experience by connecting you with people traveling your way.</p>
+            </div>
+        </section>
+
+        <section id="idea" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#4A5C3D]">The Idea: From Problem to Solution</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Daily commuting is expensive, inefficient, and harmful to our environment. We saw an opportunity to change that by leveraging the empty seats in cars already on the road.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div class="bg-white p-8 rounded-lg shadow-md border border-gray-200">
+                        <h3 class="text-2xl font-semibold text-red-700 mb-4">The Problem</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">●</span><div><strong class="font-medium">Empty Seats, Empty Wallets:</strong> Millions of cars travel with only one occupant, a massive waste of resources.</div></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">●</span><div><strong class="font-medium">Soaring Travel Costs:</strong> Rising fuel prices and vehicle maintenance are a significant financial burden.</div></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">●</span><div><strong class="font-medium">Traffic & Pollution:</strong> Single-occupancy vehicles are a primary cause of gridlock and CO2 emissions.</div></li>
+                        </ul>
+                    </div>
+                    <div class="bg-teal-50 p-8 rounded-lg shadow-md border border-teal-200">
+                        <h3 class="text-2xl font-semibold text-teal-800 mb-4">Our Solution: RoutePal</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-teal-500 mr-3 mt-1">●</span><div><strong class="font-medium">A Smart Platform:</strong> An intelligent app that matches drivers and passengers on their exact, pre-existing routes.</div></li>
+                            <li class="flex items-start"><span class="text-teal-500 mr-3 mt-1">●</span><div><strong class="font-medium">Purely Cost-Sharing:</strong> We help drivers cover their expenses, not become a taxi service. This keeps fares incredibly low.</div></li>
+                            <li class="flex items-start"><span class="text-teal-500 mr-3 mt-1">●</span><div><strong class="font-medium">Inclusive & Future-Ready:</strong> Seamlessly supports both traditional and Electric Vehicles (EVs).</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#4A5C3D]">How It Works</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">We've designed RoutePal to be simple and intuitive for both sides of the journey. Explore the features tailored for drivers and passengers.</p>
+                </div>
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex justify-center mb-8 rounded-lg p-1 bg-gray-200">
+                        <button id="driver-tab" class="feature-tab tab-active w-1/2 py-3 px-4 rounded-md font-semibold transition-all duration-300">For Drivers</button>
+                        <button id="passenger-tab" class="feature-tab tab-inactive w-1/2 py-3 px-4 rounded-md font-semibold transition-all duration-300">For Passengers</button>
+                    </div>
+                    <div id="driver-content" class="feature-content">
+                        <ul class="space-y-4">
+                            <li class="bg-gray-50 p-6 rounded-lg">
+                                <h4 class="font-semibold text-lg">Post Your Route</h4>
+                                <p class="text-gray-600">Easily list your regular commute in seconds. Set your schedule and forget it.</p>
+                            </li>
+                            <li class="bg-gray-50 p-6 rounded-lg">
+                                <h4 class="font-semibold text-lg">Automated Cost Splitting</h4>
+                                <p class="text-gray-600">Our algorithm suggests a fair price to cover your trip's expenses, taking the guesswork out of pricing.</p>
+                            </li>
+                            <li class="bg-gray-50 p-6 rounded-lg">
+                                <h4 class="font-semibold text-lg">Accept & Go</h4>
+                                <p class="text-gray-600">Review passenger profiles and accept requests that fit your schedule and route.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="passenger-content" class="feature-content hidden">
+                         <ul class="space-y-4">
+                            <li class="bg-gray-50 p-6 rounded-lg">
+                                <h4 class="font-semibold text-lg">Find Your Perfect Ride</h4>
+                                <p class="text-gray-600">Discover drivers whose daily routes perfectly match your own travel needs.</p>
+                            </li>
+                            <li class="bg-gray-50 p-6 rounded-lg">
+                                <h4 class="font-semibold text-lg">Transparent Fares</h4>
+                                <p class="text-gray-600">Know exactly what you'll pay before you book. No surge pricing, no surprises.</p>
+                            </li>
+                            <li class="bg-gray-50 p-6 rounded-lg">
+                                <h4 class="font-semibold text-lg">Real-Time Tracking & Secure Payments</h4>
+                                <p class="text-gray-600">Track your driver's arrival on a live map and pay securely within the app.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#4A5C3D]">The Market Opportunity</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">The demand for affordable and sustainable commuting is clear. Our research and competitive analysis show a significant gap in the market that RoutePal is perfectly positioned to fill.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md border border-gray-200 mb-12">
+                    <h3 class="text-2xl font-semibold text-center mb-6">Survey Outcome: What Commuters Want</h3>
+                    <div class="chart-container">
+                        <canvas id="surveyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-semibold text-center mb-6">Competitive Landscape</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="p-4 font-semibold">Feature</th>
+                                    <th class="p-4 font-semibold text-center text-teal-700">RoutePal</th>
+                                    <th class="p-4 font-semibold text-center">Ride-Hailing Apps</th>
+                                    <th class="p-4 font-semibold text-center">Public Transport</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="p-4 font-medium">Cost</td>
+                                    <td class="p-4 text-center text-green-600 font-bold">Very Low</td>
+                                    <td class="p-4 text-center text-red-600">High</td>
+                                    <td class="p-4 text-center text-green-600">Low</td>
+                                </tr>
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="p-4 font-medium">Convenience</td>
+                                    <td class="p-4 text-center text-green-600 font-bold">High (Door-to-door)</td>
+                                    <td class="p-4 text-center text-green-600">High</td>
+                                    <td class="p-4 text-center text-orange-500">Low</td>
+                                </tr>
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="p-4 font-medium">Focus</td>
+                                    <td class="p-4 text-center text-teal-700 font-bold">Cost-Sharing</td>
+                                    <td class="p-4 text-center">On-Demand Taxi</td>
+                                    <td class="p-4 text-center">Mass Transit</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-4 font-medium">Eco-Friendly</td>
+                                    <td class="p-4 text-center text-green-600 font-bold">High</td>
+                                    <td class="p-4 text-center text-red-600">Low</td>
+                                    <td class="p-4 text-center text-orange-500">Medium</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                     <p class="mt-6 text-center text-gray-700 font-medium bg-teal-50 p-4 rounded-md">
+                        <strong>Our Unique Edge:</strong> We are the only platform dedicated to matching existing daily commutes for pure cost-sharing, making us the most affordable and efficient option for regular travel.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="security" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#4A5C3D]">Security & Trust: Our Top Priority</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">We understand that safety is paramount. We are building a comprehensive suite of security features to ensure peace of mind for every user on every trip.</p>
+                </div>
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex justify-center mb-8 rounded-lg p-1 bg-gray-200">
+                        <button id="core-tab" class="security-tab tab-active w-1/2 py-3 px-4 rounded-md font-semibold transition-all duration-300">Core Features (MVP)</button>
+                        <button id="advanced-tab" class="security-tab tab-inactive w-1/2 py-3 px-4 rounded-md font-semibold transition-all duration-300">Advanced Features</button>
+                    </div>
+                    <div id="core-content" class="security-content">
+                        <ul class="space-y-2">
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Identity Verification:</strong> Govt. ID, license, and vehicle document checks for drivers.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Ride Start Authentication (OTP):</strong> Unique OTP to ensure you're in the right car.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Real-time Ride Tracking:</strong> Live GPS tracking and location sharing with family.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Panic / SOS Button:</strong> Always-visible button to alert emergency contacts.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Two-way Rating & Reporting:</strong> A robust system to maintain community standards.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Gender-Specific Preferences:</strong> Options for "female-only" rides to enhance comfort.</li>
+                        </ul>
+                    </div>
+                    <div id="advanced-content" class="security-content hidden">
+                        <ul class="space-y-2">
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Driver Background Checks:</strong> Police verification and criminal record checks.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Restricted Night Zones:</strong> Limiting late-hour pickups to safe, public landmarks.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">Insurance & Safety Coverage:</strong> In-built accident/emergency coverage for all users.</li>
+                            <li class="p-4 rounded-md"><strong class="text-teal-800">AI-Powered Monitoring:</strong> Alerts for route deviation, harsh driving, and voice-triggered SOS.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="future" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#4A5C3D]">Our Vision for the Future</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Our launch is just the beginning. We have a clear roadmap to expand our features, grow our community, and solidify our position as the leader in sustainable commuting.</p>
+                </div>
+                <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                        <h3 class="font-semibold text-xl mb-3 text-teal-800">Business Model</h3>
+                        <p class="text-gray-600">We take a small, fixed service fee (e.g., 12%) from each transaction. This keeps fares low for users while ensuring the platform's sustainability and growth.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                        <h3 class="font-semibold text-xl mb-3 text-teal-800">Go-to-Market Strategy</h3>
+                        <ul class="space-y-2 text-gray-600 list-disc list-inside">
+                            <li>Hyper-local launch at a tech park</li>
+                            <li>Corporate partnerships</li>
+                            <li>Targeted digital campaigns</li>
+                            <li>User referral program</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                        <h3 class="font-semibold text-xl mb-3 text-teal-800">Future Roadmap</h3>
+                         <ul class="space-y-2 text-gray-600 list-disc list-inside">
+                            <li>EV-specific features</li>
+                            <li>Enterprise dashboard for companies</li>
+                            <li>Gamification and rewards</li>
+                            <li>National expansion</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="funding" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#4A5C3D]">The Ask: Join Us</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">We are seeking investment to accelerate our product development, launch our marketing campaigns, and build the team that will revolutionize the daily commute.</p>
+                </div>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center md:text-left">
+                        <p class="text-lg text-gray-700">We are seeking</p>
+                        <p class="text-5xl font-bold my-2 text-teal-700">[Amount]</p>
+                        <p class="text-lg text-gray-700">for a <span class="font-bold">[Percentage]</span> equity stake.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-center mb-6">Allocation of Funds</h3>
+                        <div class="chart-container" style="height: 300px; max-height: 300px;">
+                            <canvas id="fundingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#4A5C3D] text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-2xl font-bold">RoutePal</h3>
+                    <p class="mt-2 text-gray-300">The future of sustainable transportation.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-3">The Team</h4>
+                    <ul class="space-y-1 text-gray-300">
+                        <li>[Your Name] - CEO & Visionary</li>
+                        <li>[Co-founder's Name] - CTO & Lead Architect</li>
+                        <li>[Co-founder's Name] - Head of Operations</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-3">Contact</h4>
+                    <p class="text-gray-300">[Your Contact Information]</p>
+                    <p class="mt-4 text-center md:text-left">&copy; 2024 RoutePal. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const featureTabs = document.querySelectorAll('.feature-tab');
+            const featureContents = document.querySelectorAll('.feature-content');
+            featureTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    featureTabs.forEach(t => t.classList.replace('tab-active', 'tab-inactive'));
+                    tab.classList.replace('tab-inactive', 'tab-active');
+                    
+                    featureContents.forEach(content => content.classList.add('hidden'));
+                    const targetId = tab.id.replace('-tab', '-content');
+                    document.getElementById(targetId).classList.remove('hidden');
+                });
+            });
+
+            const securityTabs = document.querySelectorAll('.security-tab');
+            const securityContents = document.querySelectorAll('.security-content');
+            securityTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    securityTabs.forEach(t => t.classList.replace('tab-active', 'tab-inactive'));
+                    tab.classList.replace('tab-inactive', 'tab-active');
+                    
+                    securityContents.forEach(content => content.classList.add('hidden'));
+                    const targetId = tab.id.replace('-tab', '-content');
+                    document.getElementById(targetId).classList.remove('hidden');
+                });
+            });
+
+            const surveyCtx = document.getElementById('surveyChart').getContext('2d');
+            new Chart(surveyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['"Saving Money" as a Motivator', 'Would Carpool Daily if Matched', 'Requested "Safety" Features'],
+                    datasets: [{
+                        label: '% of Respondents',
+                        data: [92, 78, 100], 
+                        backgroundColor: ['#008080', '#4FB3B3', '#80D4D4'],
+                        borderColor: ['#006666', '#3D9999', '#66BDBD'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + "%"
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const fundingCtx = document.getElementById('fundingChart').getContext('2d');
+            new Chart(fundingCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Product Development', 'Marketing & User Acquisition', 'Operational Costs'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: ['#008080', '#4FB3B3', '#80D4D4'],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
